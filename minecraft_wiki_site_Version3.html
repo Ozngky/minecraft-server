@@ -1,23 +1,1008 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecraft Wiki Site Version 3</title>
+    <title>KafalarMC Wiki - Ekonomi & Rank Sistemi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        nav button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        nav button.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .rank-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .vip-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .armor-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(252, 182, 159, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+
+        .reward-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #f5576c;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .success-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .emoji {
+            font-size: 1.3em;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Minecraft Wiki Site Version 3</h1>
-    <h2>Market</h2>
-    <h3>Categories</h3>
-    <ul>
-        <li>Tarım</li>
-        <li>Mob</li>
-        <li>Yemek</li>
-        <li>Maden</li>
-    </ul>
-    <h3>Cactus Pricing</h3>
-    <p>Sell Price: $2.50</p>
-    <h3>Balanced Economy System</h3>
-    <p>The economy in Minecraft is designed to be balanced, allowing players to trade resources and manage inventory effectively...</p>
+    <div class="container">
+        <header>
+            <h1>⛏️ KafalarMC Wiki</h1>
+            <p>Ekonomi, Rank ve VIP Sistemi Rehberi</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><button onclick="showSection('ekonomi')" class="active">💰 Ekonomi</button></li>
+                <li><button onclick="showSection('ranklar')">🎖️ Ranklar</button></li>
+                <li><button onclick="showSection('vipler')">💎 VIP Paketleri</button></li>
+                <li><button onclick="showSection('zirhlar')">⚔️ Zırhlar</button></li>
+                <li><button onclick="showSection('rehber')">📈 İlerleme Rehberi</button></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <!-- EKONOMİ BÖLÜMÜ -->
+            <div id="ekonomi" class="section active">
+                <h2>💰 Ekonomi Sistemi</h2>
+                
+                <div class="highlight">
+                    <h3>📊 Para Birimleri</h3>
+                    <p><strong>Oyun Parası:</strong> Sunucu içinde kazanılan temel para birimi</p>
+                    <p><strong>Coin:</strong> Premium para birimi (gerçek para ile alınabilir)</p>
+                    <p><strong>Coin Kesesi:</strong> 128 coin = 1 kese</p>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>🌵 Kaktüs Sistemi</h3>
+                        <p class="price">1 Kaktüs = 2.5 Oyun Parası</p>
+                        <p>Kaktüs çiftliği kurarak sürekli gelir elde edebilirsin!</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🪙 Coin Dönüşümü</h3>
+                        <p class="price">1 Coin = 4,000 Oyun Parası</p>
+                        <p>Market'ten coin alıp satabilirsin</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>💼 Coin Kesesi</h3>
+                        <p class="price">1 Kese = 128 Coin</p>
+                        <p>= 512,000 Oyun Parası</p>
+                    </div>
+                </div>
+
+                <h3>📊 Dönüşüm Tablosu</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Miktar</th>
+                            <th>Kaktüs Karşılığı</th>
+                            <th>Coin Karşılığı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100,000 Oyun Parası</td>
+                            <td>40,000 Kaktüs</td>
+                            <td>25 Coin</td>
+                        </tr>
+                        <tr>
+                            <td>500,000 Oyun Parası</td>
+                            <td>200,000 Kaktüs</td>
+                            <td>125 Coin</td>
+                        </tr>
+                        <tr>
+                            <td>1,000,000 Oyun Parası</td>
+                            <td>400,000 Kaktüs</td>
+                            <td>250 Coin</td>
+                        </tr>
+                        <tr>
+                            <td>4,000,000 Oyun Parası</td>
+                            <td>1,600,000 Kaktüs</td>
+                            <td>1,000 Coin</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>📊 Zırh Seviye Karşılaştırma</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Seviye</th>
+                            <th>Toplam Fiyat</th>
+                            <th>Coin</th>
+                            <th>Oyun Parası</th>
+                            <th>Kaktüs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Seviye (En Güçlü)</td>
+                            <td>10 Kese</td>
+                            <td>1,280 Coin</td>
+                            <td>5,120,000</td>
+                            <td>2,048,000</td>
+                        </tr>
+                        <tr>
+                            <td>2. Seviye</td>
+                            <td>2 Kese + 64</td>
+                            <td>320 Coin</td>
+                            <td>1,280,000</td>
+                            <td>512,000</td>
+                        </tr>
+                        <tr>
+                            <td>3. Seviye</td>
+                            <td>-</td>
+                            <td>80 Coin</td>
+                            <td>320,000</td>
+                            <td>128,000</td>
+                        </tr>
+                        <tr>
+                            <td>4. Seviye</td>
+                            <td>-</td>
+                            <td>40 Coin</td>
+                            <td>160,000</td>
+                            <td>64,000</td>
+                        </tr>
+                        <tr>
+                            <td>5. Seviye</td>
+                            <td>-</td>
+                            <td>10 Coin</td>
+                            <td>40,000</td>
+                            <td>16,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RANKLAR BÖLÜMÜ -->
+            <div id="ranklar" class="section">
+                <h2>🎖️ Rank Sistemi</h2>
+                <p class="info-box">Ranklar oyun içi para ile kazanılır. Her rank yükseldikçe daha güçlü ekipmanlara ve daha fazla coin'e erişim kazanırsın!</p>
+
+                <div class="rank-card">
+                    <h3>Rank 1 - Başlangıç</h3>
+                    <p class="price">ÜCRETSİZ</p>
+                    <span class="badge">Kit: 2 Gün</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>Demir Zırh Seti (Tam Set)</li>
+                        <li>Demir Aletler (Kılıç, Kazma, Balta, Kürek)</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye:</strong>
+                        <p>Yok (Başlangıç rankı)</p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 2 - Orta Seviye Savaşçı</h3>
+                    <p class="price">150,000 Oyun Parası</p>
+                    <span class="badge">Kit: 3 Gün</span>
+                    <span class="badge">Kaktüs Ödülü: 60,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>Protection IV, Unbreaking III Netherite Zırh</li>
+                        <li>Sharpness V, Fire Aspect II Kılıç</li>
+                        <li>Efficiency III Aletler</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 5. Seviye Zırh Seti:</strong>
+                        <p>Kask + Göğüslük + Pantolon + Bot + Kılıç</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 50 Coin (200,000 Oyun Parası)</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 3 - Gelişmiş Maceracı</h3>
+                    <p class="price">300,000 Oyun Parası</p>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 32 Coin</span>
+                    <span class="badge">Kaktüs Ödülü: 120,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>32 Coin (128,000 oyun parası değerinde)</li>
+                        <li>5. Seviye Zırha Erişim</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 4. Seviye Zırh Seti:</strong>
+                        <p>Kask + Göğüslük + Pantolon + Bot + Kılıç</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 40 Coin (160,000 Oyun Parası)</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 4 - Usta Savaşçı</h3>
+                    <p class="price">500,000 Oyun Parası</p>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 48 Coin</span>
+                    <span class="badge">Kaktüs Ödülü: 200,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>48 Coin (192,000 oyun parası değerinde)</li>
+                        <li>4. Seviye Zırha Erişim</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 3. Seviye Zırh Seti:</strong>
+                        <p>Kask + Göğüslük + Pantolon + Bot + Kılıç</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 80 Coin (320,000 Oyun Parası)</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 5 - Efsanevi Kahraman</h3>
+                    <p class="price">750,000 Oyun Parası</p>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 64 Coin</span>
+                    <span class="badge">Kaktüs Ödülü: 300,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>64 Coin (256,000 oyun parası değerinde)</li>
+                        <li>3. Seviye Zırha Erişim</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 2. Seviye Zırh Seti:</strong>
+                        <p>Kask + Göğüslük + Pantolon + Bot + Kılıç</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 320 Coin (1,280,000 Oyun Parası)</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 6 - Elit Komutan</h3>
+                    <p class="price">2,000,000 Oyun Parası</p>
+                    <span class="badge">Kit: 7 Gün</span>
+                    <span class="badge">Ödül: 2 Kese + 64 Coin</span>
+                    <span class="badge">Kaktüs Ödülü: 800,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>320 Coin (1,280,000 oyun parası değerinde)</li>
+                        <li>2. Seviye Zırha Erişim</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 1. Seviye Zırh Parçası (Göğüslük):</strong>
+                        <p>En güçlü zırhın bir parçası!</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 256 Coin (1,024,000 Oyun Parası)</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 7 - Efsane Lordu ⭐</h3>
+                    <p class="price">4,000,000 Oyun Parası</p>
+                    <span class="badge">Kit: 7 Gün</span>
+                    <span class="badge">Ödül: 5 Coin Kesesi</span>
+                    <span class="badge">Kaktüs Ödülü: 1,600,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>640 Coin (2,560,000 oyun parası değerinde)</li>
+                        <li>EN GÜÇLÜ ZIRHA ERİŞİM! 🔥</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye - 1. Seviye Zırh Tam Seti:</strong>
+                        <p>Kask + Göğüslük + Pantolon + Bot + Kılıç 🔥</p>
+                        <p style="margin-top: 8px; font-size: 0.9em;"><em>Değeri: 1,280 Coin (5,120,000 Oyun Parası) - EN GÜÇLÜ ZIRH!</em></p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 8 - Tanrısal Savaşçı</h3>
+                    <p class="price">6,000,000 Oyun Parası</p>
+                    <span class="badge">Kit: 7 Gün</span>
+                    <span class="badge">Ödül: 10 Coin Kesesi</span>
+                    <span class="badge">Kaktüs Ödülü: 2,400,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>1,280 Coin (5,120,000 oyun parası değerinde)</li>
+                        <li>Yüksek Prestij Rankı</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye:</strong>
+                        <p>Özel ödül (Yönetici tarafından belirlenecek)</p>
+                    </div>
+                </div>
+
+                <div class="rank-card">
+                    <h3>Rank 9 - Mutlak Hakimiyet ⚡</h3>
+                    <p class="price">8,000,000 Oyun Parası</p>
+                    <span class="badge">Kit: 3 Gün (Hızlı Döngü!)</span>
+                    <span class="badge">Ödül: 10 Coin Kesesi</span>
+                    <span class="badge">Kaktüs Ödülü: 3,200,000</span>
+                    <p style="margin-top: 15px;"><strong>Kit İçeriği:</strong></p>
+                    <ul>
+                        <li>1,280 Coin (5,120,000 oyun parası değerinde)</li>
+                        <li>En Yüksek Prestij</li>
+                        <li>Kısa kit süresi = Daha sık kaynak!</li>
+                    </ul>
+                    <div class="reward-box">
+                        <strong>🎁 Tek Seferlik Hediye:</strong>
+                        <p>Özel ödül (Yönetici tarafından belirlenecek)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIP BÖLÜMÜ -->
+            <div id="vipler" class="section">
+                <h2>💎 VIP Paketleri</h2>
+                <p class="warning-box">⚠️ VIP paketleri gerçek para ile satın alınır ve anında aktif olur. Rank sistemi ile birlikte kullanılabilir!</p>
+
+                <div class="vip-card">
+                    <h3>VIP Bronze - 100 TL</h3>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 1 Kese + 64 Coin</span>
+                    <p style="margin-top: 15px;"><strong>🎁 Özellikler:</strong></p>
+                    <ul>
+                        <li>192 Coin (768,000 oyun parası değerinde)</li>
+                        <li>5. Seviye Zırha Erişim</li>
+                        <li>Hızlı başlangıç için ideal</li>
+                    </ul>
+                </div>
+
+                <div class="vip-card">
+                    <h3>VIP Silver - 250 TL</h3>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 2 Kese + 64 Coin</span>
+                    <p style="margin-top: 15px;"><strong>🎁 Özellikler:</strong></p>
+                    <ul>
+                        <li>320 Coin (1,280,000 oyun parası değerinde)</li>
+                        <li>4. Seviye Zırha Erişim</li>
+                        <li>Orta seviye rekabet için uygun</li>
+                    </ul>
+                </div>
+
+                <div class="vip-card">
+                    <h3>VIP Gold - 500 TL ⭐</h3>
+                    <span class="badge">Kit: 5 Gün</span>
+                    <span class="badge">Ödül: 5 Coin Kesesi</span>
+                    <p style="margin-top: 15px;"><strong>🎁 Özellikler:</strong></p>
+                    <ul>
+                        <li>640 Coin (2,560,000 oyun parası değerinde)</li>
+                        <li>3. Seviye Zırha Erişim</li>
+                        <li>En popüler paket!</li>
+                        <li>Mükemmel değer/fiyat oranı</li>
+                    </ul>
+                </div>
+
+                <div class="vip-card">
+                    <h3>VIP Diamond - 750 TL</h3>
+                    <span class="badge">Kit: 7 Gün</span>
+                    <span class="badge">Ödül: 10 Coin Kesesi</span>
+                    <p style="margin-top: 15px;"><strong>🎁 Özellikler:</strong></p>
+                    <ul>
+                        <li>1,280 Coin (5,120,000 oyun parası değerinde)</li>
+                        <li>4. Seviye Zırha Erişim</li>
+                        <li>Uzun kit süresi</li>
+                        <li>Yüksek değer paketi</li>
+                    </ul>
+                </div>
+
+                <div class="vip-card">
+                    <h3>VIP Emerald - 1,000 TL 👑</h3>
+                    <span class="badge">Kit: 2.5 Gün (En Sık!)</span>
+                    <span class="badge">Ödül: 10 Coin Kesesi</span>
+                    <p style="margin-top: 15px;"><strong>🎁 Özellikler:</strong></p>
+                    <ul>
+                        <li>1,280 Coin (5,120,000 oyun parası değerinde)</li>
+                        <li>EN GÜÇLÜ ZIRHA ERİŞİM! 🔥</li>
+                        <li>En kısa kit süresi = Sürekli kaynak</li>
+                        <li>Premium oyuncu paketi</li>
+                        <li>Ultimate deneyim!</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <h3>💡 VIP Paket Avantajları</h3>
+                    <ul>
+                        <li>✅ Anında aktivasyon</li>
+                        <li>✅ Zaman kazanımı</li>
+                        <li>✅ Güçlü ekipmana hızlı erişim</li>
+                        <li>✅ Rank sistemi ile birlikte kullanılabilir</li>
+                        <li>✅ Özel VIP yetkileri</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ZIRHLAR BÖLÜMÜ -->
+            <div id="zirhlar" class="section">
+                <h2>⚔️ Zırh Seviyeleri ve Fiyatları</h2>
+                <p class="info-box">Zırh setleri 5 parçadan oluşur: Kask, Göğüslük, Pantolon, Bot ve Kılıç. Her seviye daha güçlü enchantlar içerir!</p>
+
+                <div class="armor-card">
+                    <h3>1. Seviye Zırh - En Güçlü 🔥👑</h3>
+                    <p class="price">10 Coin Kesesi (1,280 Coin)</p>
+                    <p style="font-size: 1.1em; margin: 10px 0;">= 5,120,000 Oyun Parası</p>
+                    <hr style="border: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+                    <h4>Parça Başına Fiyatlar:</h4>
+                    <ul>
+                        <li>🪖 Kask: 2 Coin Kesesi (256 Coin = 1,024,000 Oyun Parası)</li>
+                        <li>🛡️ Göğüslük: 2 Coin Kesesi (256 Coin = 1,024,000 Oyun Parası)</li>
+                        <li>👖 Pantolon: 2 Coin Kesesi (256 Coin = 1,024,000 Oyun Parası)</li>
+                        <li>👢 Bot: 2 Coin Kesesi (256 Coin = 1,024,000 Oyun Parası)</li>
+                        <li>⚔️ Kılıç: 2 Coin Kesesi (256 Coin = 1,024,000 Oyun Parası)</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                        <strong>🎯 Erişim:</strong> Rank 7+ veya VIP Emerald
+                    </div>
+                </div>
+
+                <div class="armor-card">
+                    <h3>2. Seviye Zırh</h3>
+                    <p class="price">2 Coin Kesesi + 64 Coin (320 Coin)</p>
+                    <p style="font-size: 1.1em; margin: 10px 0;">= 1,280,000 Oyun Parası</p>
+                    <hr style="border: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+                    <h4>Parça Başına Fiyatlar:</h4>
+                    <p>Her parça: <strong>64 Coin</strong> (256,000 Oyun Parası)</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                        <strong>🎯 Erişim:</strong> Rank 6+ veya VIP Silver+
+                    </div>
+                </div>
+
+                <div class="armor-card">
+                    <h3>3. Seviye Zırh</h3>
+                    <p class="price">80 Coin</p>
+                    <p style="font-size: 1.1em; margin: 10px 0;">= 320,000 Oyun Parası</p>
+                    <hr style="border: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+                    <h4>Parça Başına Fiyatlar:</h4>
+                    <p>Her parça: <strong>16 Coin</strong> (64,000 Oyun Parası)</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                        <strong>🎯 Erişim:</strong> Rank 5+ veya VIP Gold+
+                    </div>
+                </div>
+
+                <div class="armor-card">
+                    <h3>4. Seviye Zırh</h3>
+                    <p class="price">40 Coin</p>
+                    <p style="font-size: 1.1em; margin: 10px 0;">= 160,000 Oyun Parası</p>
+                    <hr style="border: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+                    <h4>Parça Başına Fiyatlar:</h4>
+                    <p>Her parça: <strong>8 Coin</strong> (32,000 Oyun Parası)</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                        <strong>🎯 Erişim:</strong> Rank 4+ veya VIP Silver+
+                    </div>
+                </div>
+
+                <div class="armor-card">
+                    <h3>5. Seviye Zırh - Başlangıç</h3>
+                    <p class="price">10 Coin</p>
+                    <p style="font-size: 1.1em; margin: 10px 0;">= 40,000 Oyun Parası</p>
+                    <hr style="border: 1px solid rgba(255,255,255,0.3); margin: 15px 0;">
+                    <h4>Parça Başına Fiyatlar:</h4>
+                    <p>Her parça: <strong>2 Coin</strong> (8,000 Oyun Parası)</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                        <strong>🎯 Erişim:</strong> Rank 3+ veya VIP Bronze+
+                    </div>
+                </div>
+            </div>
+
+            <!-- REHBER BÖLÜMÜ -->
+            <div id="rehber" class="section">
+                <h2>📈 İlerleme Rehberi</h2>
+                <p class="success-box">Bu rehber, yeni başlayan oyuncuların sunucuda nasıl ilerleyeceğini adım adım gösterir. Her aşamada hangi hedeflere odaklanman gerektiğini öğren!</p>
+
+                <h3>🎯 Aşama 1: Başlangıç (0-3 Gün)</h3>
+                <div class="card">
+                    <h4>Hedefler:</h4>
+                    <ul>
+                        <li>✅ Rank 1 kit'ini al (Demir set)</li>
+                        <li>✅ Kaktüs çiftliği kur (en az 100 kaktüs)</li>
+                        <li>✅ Temel kaynakları topla (ahşap, taş, yemek)</li>
+                        <li>✅ İlk 50,000 oyun parasını biriktir</li>
+                        <li>✅ Güvenli bir ev/üs inşa et</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 15px;">
+                        <strong>💡 İpucu:</strong> Kaktüs çiftliği oyundaki en istikrarlı gelir kaynağıdır. Hemen kurmaya başla!
+                    </div>
+                </div>
+
+                <h3>🎯 Aşama 2: Orta Seviye (1-2 Hafta)</h3>
+                <div class="card">
+                    <h4>Hedefler:</h4>
+                    <ul>
+                        <li>✅ Rank 2'ye yüksel (150,000 oyun parası)</li>
+                        <li>✅ 5. Seviye Zırh hediyesini al!</li>
+                        <li>✅ Kaktüs çiftliğini genişlet (500+ kaktüs)</li>
+                        <li>✅ Rank 3'e yüksel (300,000 oyun parası)</li>
+                        <li>✅ 4. Seviye Zırh hediyesini al!</li>
+                        <li>✅ İlk coin'leri kazan (32 coin)</li>
+                    </ul>
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>📊 Beklenen Süre:</strong> Günde 2-3 saat aktif oyun ile 1-2 hafta
+                    </div>
+                </div>
+
+                <h3>🎯 Aşama 3: İleri Seviye (2-4 Hafta)</h3>
+                <div class="card">
+                    <h4>Hedefler:</h4>
+                    <ul>
+                        <li>✅ Rank 4'e yüksel (500,000 oyun parası)</li>
+                        <li>✅ 3. Seviye Zırh hediyesini al!</li>
+                        <li>✅ Rank 5'e yüksel (750,000 oyun parası)</li>
+                        <li>✅ 2. Seviye Zırh hediyesini al!</li>
+                        <li>✅ Coin biriktirmeye başla (toplam 100+ coin)</li>
+                        <li>✅ Otomatik kaktüs çiftliği kur</li>
+                        <li>✅ Diğer oyuncularla ticaret yap</li>
+                    </ul>
+                    <div class="highlight" style="margin-top: 15px;">
+                        <strong>⚡ Strateji:</strong> Bu aşamada hediye alınan zırhları akıllıca kullan!
+                    </div>
+                </div>
+
+                <h3>🎯 Aşama 4: Elit Seviye (1-2 Ay)</h3>
+                <div class="card">
+                    <h4>Hedefler:</h4>
+                    <ul>
+                        <li>✅ Rank 6'ya yüksel (2,000,000 oyun parası)</li>
+                        <li>✅ 1. Seviye Zırh Parçası hediyesini al! (Göğüslük)</li>
+                        <li>✅ Büyük coin keseleri kazan (2+ kese)</li>
+                        <li>✅ Rank 7'ye yüksel (4,000,000 oyun parası)</li>
+                        <li>✅ EN GÜÇLÜ ZIRH SETINI hediye al! 🔥</li>
+                        <li>✅ Sunucuda lider konumuna gel</li>
+                    </ul>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <strong>🏆 Tebrikler!</strong> Bu seviyeye ulaşırsan sunucunun en güçlü oyuncularından biri olursun!
+                    </div>
+                </div>
+
+                <h3>🎯 Aşama 5: Efsane Seviye (2-3 Ay)</h3>
+                <div class="card">
+                    <h4>Hedefler:</h4>
+                    <ul>
+                        <li>✅ Rank 8'e yüksel (6,000,000 oyun parası)</li>
+                        <li>✅ Rank 9'a yüksel (8,000,000 oyun parası)</li>
+                        <li>✅ Kısa kit süresiyle sürekli kaynak akışı</li>
+                        <li>✅ Sunucuda hakimiyet kur</li>
+                        <li>✅ Yeni oyunculara yardım et</li>
+                        <li>✅ Kendi ekonomik imparatorluğunu kur</li>
+                    </ul>
+                    <div class="rank-card" style="margin-top: 15px;">
+                        <strong>👑 MUTLAK HAKİMİYET</strong>
+                        <p style="margin-top: 10px;">Bu seviyeye ulaşan oyuncular sunucunun efsaneleridir! Tebrikler, artık bir Minecraft tanrısısın! ⚡</p>
+                    </div>
+                </div>
+
+                <h3>💰 Hızlı Para Kazanma İpuçları</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>🌵 Kaktüs Çiftliği</h4>
+                        <p>1,000 kaktüs/saat = 2,500 oyun parası/saat</p>
+                        <p><strong>Günlük:</strong> 60,000 oyun parası (24 saat)</p>
+                    </div>
+                    <div class="card">
+                        <h4>⛏️ Mining</h4>
+                        <p>Değerli maden bulma şansı</p>
+                        <p><strong>Ek gelir:</strong> 10,000-50,000/gün</p>
+                    </div>
+                    <div class="card">
+                        <h4>🤝 Ticaret</h4>
+                        <p>Diğer oyuncularla eşya al-sat</p>
+                        <p><strong>Kar marjı:</strong> %20-50</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎁 Kit Ödülleri</h4>
+                        <p>Rank yükseldikçe coin kazan</p>
+                        <p><strong>Değer:</strong> Binlerce oyun parası</p>
+                    </div>
+                </div>
+
+                <h3>📊 Tahmini İlerleme Süresi</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Maliyet</th>
+                            <th>Kaktüs</th>
+                            <th>Tahmini Süre*</th>
+                            <th>Hediye</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rank 2</td>
+                            <td>150,000</td>
+                            <td>60,000</td>
+                            <td>3-5 gün</td>
+                            <td>5. Seviye Zırh</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 3</td>
+                            <td>300,000</td>
+                            <td>120,000</td>
+                            <td>1 hafta</td>
+                            <td>4. Seviye Zırh</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 4</td>
+                            <td>500,000</td>
+                            <td>200,000</td>
+                            <td>10-14 gün</td>
+                            <td>3. Seviye Zırh</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 5</td>
+                            <td>750,000</td>
+                            <td>300,000</td>
+                            <td>2-3 hafta</td>
+                            <td>2. Seviye Zırh</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 6</td>
+                            <td>2,000,000</td>
+                            <td>800,000</td>
+                            <td>1-1.5 ay</td>
+                            <td>1. Seviye Zırh (Parça)</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 7</td>
+                            <td>4,000,000</td>
+                            <td>1,600,000</td>
+                            <td>2-3 ay</td>
+                            <td>1. Seviye Zırh (Tam)</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 8</td>
+                            <td>6,000,000</td>
+                            <td>2,400,000</td>
+                            <td>3-4 ay</td>
+                            <td>Özel Ödül</td>
+                        </tr>
+                        <tr>
+                            <td>Rank 9</td>
+                            <td>8,000,000</td>
+                            <td>3,200,000</td>
+                            <td>4-5 ay</td>
+                            <td>Özel Ödül</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 10px;"><em>*Orta seviye çiftlik ve günde 2-3 saat aktif oyun varsayımıyla</em></p>
+
+                <div class="warning-box">
+                    <h4>⚠️ ÖNEMLİ NOTLAR</h4>
+                    <ul>
+                        <li>VIP paketler alarak süreci hızlandırabilirsin</li>
+                        <li>Her rank yükseltişte tek seferlik zırh hediyesi alacaksın!</li>
+                        <li>Diğer oyuncularla ticaret yaparak kazancını artırabilirsin</li>
+                        <li>Etkinliklere katılarak bonus ödüller kazanabilirsin</li>
+                        <li>Her gün düzenli oyna, kit ödüllerini kaçırma!</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <h4>🎉 BAŞARILI OLMANIN SIRRI</h4>
+                    <p><strong>Düzenlilik + Strateji + Sabır = Başarı</strong></p>
+                    <p style="margin-top: 10px;">Unutma, en güçlü oyuncular bile sıfırdan başladı. Sen de başarabilirsin! 💪</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>⛏️ Minecraft Sunucusu Wiki</strong></p>
+            <p style="margin-top: 10px;">İyi oyunlar dileriz! 🎮</p>
+            <p style="margin-top: 5px; font-size: 0.9em; color: #999;">Son güncelleme: Kasım 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Tüm bölümleri gizle
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Tüm butonların active class'ını kaldır
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Seçilen bölümü göster
+            document.getElementById(sectionId).classList.add('active');
+
+            // Tıklanan butonu aktif yap
+            event.target.classList.add('active');
+
+            // Sayfayı yukarı kaydır
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Sayfa yüklendiğinde animasyon efekti
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
 </body>
 </html>
